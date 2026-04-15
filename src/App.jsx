@@ -1,12 +1,19 @@
 import React from 'react';
-import Dashboard from './components/Dashboard';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import Dashboard from './components/Dashboard'; // Ajuste o caminho se necessário
+import MonitoringPage from './components/MonitoringPage'; // Ajuste o caminho
 
 function App() {
   return (
-    // O className abaixo garante um fundo cinza claro em toda a tela por padrão
-    <div className="min-h-screen bg-gray-50">
-      <Dashboard />
-    </div>
+    <BrowserRouter>
+      <Routes>
+        {/* Rota Principal (Dashboard) */}
+        <Route path="/" element={<Dashboard />} />
+        
+        {/* Rota do Vídeo */}
+        <Route path="/monitoramento" element={<MonitoringPage />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 

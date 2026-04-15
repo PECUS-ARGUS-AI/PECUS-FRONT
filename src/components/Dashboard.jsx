@@ -13,8 +13,11 @@ import {
   Filler
 } from 'chart.js';
 import { Scatter, Bar, Radar } from 'react-chartjs-2';
-import { Activity, DollarSign, Scale, Beef, Moon, Sun, TrendingUp } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { Activity, DollarSign, Scale, Beef, Moon, Sun, TrendingUp, Video } from 'lucide-react';
 import MetricCard from './MetricCard';
+import HerdTable from './HerdTable';
+import { LayoutDashboard, List } from 'lucide-react';
 
 // Registrar componentes do Chart.js
 ChartJS.register(
@@ -24,6 +27,8 @@ ChartJS.register(
 const Dashboard = () => {
   // Estado do Tema (Dark/Light)
   const [isDark, setIsDark] = useState(false);
+  const [activeTab, setActiveTab] = useState('dashboard');
+  const navigate = useNavigate();
 
   // Efeito para aplicar a classe 'dark' no HTML
   useEffect(() => {
@@ -35,9 +40,9 @@ const Dashboard = () => {
   }, [isDark]);
 
   // --- PALETA DE CORES PECUSNET ---
-  const pecusBlue = '#006994'; // Azul-petróleo escuro (Texto "Pecus")
-  const pecusTeal = '#00A896'; // Verde-azulado médio (Corpo do boi)
-  const pecusGreen = '#50C878'; // Verde-claro vibrante (Cabeça, "Net", Gráfico)
+  const pecusBlue = '#006994'; 
+  const pecusTeal = '#00A896'; 
+  const pecusGreen = '#50C878'; 
   
   const bgLight = '#F0F4F8';
   const bgDark = '#0F172A';
@@ -206,6 +211,43 @@ const Dashboard = () => {
             pecusColor={pecusTeal}
           />
         </div>
+
+        {/* TABS DE NAVEGAÇÃO */}
+        <div className="flex items-center gap-4 mb-6 border-b border-gray-200 dark:border-slate-700">
+          <button 
+            onClick={() => setActiveTab('dashboard')}
+            className={`flex items-center gap-2 pb-3 px-1 text-sm font-medium border-b-2 transition-colors ${
+              activeTab === 'dashboard' 
+                ? 'border-teal-500 text-teal-600 dark:text-teal-400' 
+                : 'border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200'
+            }`}
+          >
+            <LayoutDashboard className="w-4 h-4" />
+            Visão Geral
+          </button>
+          <button 
+            onClick={() => setActiveTab('rebanho')}
+            className={`flex items-center gap-2 pb-3 px-1 text-sm font-medium border-b-2 transition-colors ${
+              activeTab === 'rebanho' 
+                ? 'border-teal-500 text-teal-600 dark:text-teal-400' 
+                : 'border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200'
+            }`}
+          >
+            <List className="w-4 h-4" />
+            Lista de Rebanho
+          </button>
+        </div>
+
+        {/* CONTEÚDO CONDICIONAL */}
+        {activeTab === 'dashboard' ? (
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            {/* ... AQUI FICA TODO O SEU CÓDIGO DOS GRÁFICOS QUE JÁ EXISTE ... */}
+          </div>
+        ) : (
+          <div className="animate-fade-in">
+            <HerdTable isDark={isDark} />
+          </div>
+        )}
 
         {/* CHARTS GRID */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
